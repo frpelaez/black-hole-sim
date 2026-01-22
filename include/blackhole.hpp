@@ -1,4 +1,5 @@
 #pragma once
+#include "photon.hpp"
 #include "raylib.h"
 
 class BlackHole {
@@ -10,6 +11,8 @@ public:
   BlackHole(float x, float y, float mass);
 
   void calculate_schwarzschild_radius();
+
+  Vector2 calculate_pull(Photon &photon);
 
   void draw() const;
 };

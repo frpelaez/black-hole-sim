@@ -1,5 +1,9 @@
 #include "../include/blackhole.hpp"
+#include "../include/vec2ops.hpp"
+#include "../include/constants.hpp"
 #include <corecrt.h>
+
+const float scale = 1.0f;
 
 BlackHole::BlackHole(float x, float y, float mass) : mass(mass) {
   position = {x, y};
@@ -7,10 +11,14 @@ BlackHole::BlackHole(float x, float y, float mass) : mass(mass) {
 }
 
 void BlackHole::calculate_schwarzschild_radius() {
-  // const float G = 1.0f;
-  // const float c = 1.0f;
-  const float scale = 1.0f;
-  schwarzschild_radius = (2 * mass) * scale;
+  schwarzschild_radius = (2 * mass * G / (c_speed * c_speed)) * scale;
+}
+
+Vector2 BlackHole::calculate_pull(Photon &photon) {
+  Vector2 pull = position - photon.position;
+  float force = G * mass / mag2(pull);
+  set_mag(pull, force);
+  return pull;
 }
 
 void BlackHole::draw() const {
